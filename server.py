@@ -3,7 +3,7 @@ import csv
 
 import flwr as fl
 import torch
-from flwr.common import parameters_to_ndarrays
+from flwr.common import parameters_to_ndarrays, ndarrays_to_parameters
 
 from common import build_model, set_parameters
 
@@ -55,6 +55,7 @@ if __name__ == "__main__":
     ap.add_argument("--rounds", type=int, default=10)
     ap.add_argument("--clients", type=int, default=4)
     ap.add_argument("--address", type=str, default="0.0.0.0:8080")
+    ap.add_argument("--resume", type=str, default=None)
     args = ap.parse_args()
 
     strategy = SaveFedAvg(
@@ -67,6 +68,14 @@ if __name__ == "__main__":
         fit_metrics_aggregation_fn=weighted_avg,
         evaluate_metrics_aggregation_fn=weighted_avg,
     )
+
+    if args.resume:
+        state = torch.load(args.resume, map_location="cpu")
+        set_parameters(strategy.model, list(state.values()))
+        strategy.initial_parameters = ndarrays_to_parameters(
+            [v.cpu().numpy() for v in state.values()]
+        )
+        print(f"Resumed weights from {args.resume}")
 
     history = fl.server.start_server(
         server_address=args.address,
