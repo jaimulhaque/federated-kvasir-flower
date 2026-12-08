@@ -12,3 +12,13 @@ __pycache__/
 *.pyc
 .venv/
 .ipynb_checkpoints/
+# Datasets
+MERGED DATASET/
+clients_merged/
+clients_merged_10/
+
+# Experiment CSV outputs
+*.csv
+
+# Backup files
+*_old.py

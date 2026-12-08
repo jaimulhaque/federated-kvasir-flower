@@ -37,15 +37,21 @@ class FlowerClient(fl.client.NumPyClient):
 
     def fit(self, parameters, config):
         set_parameters(self.model, parameters)
-        t0 = time.time()
         with gpu_lock():
+            t0 = time.time()
             loss, acc = train_one_client(self.model, self.train_loader, self.epochs)
+            fit_time = time.time() - t0
+            local_val_loss, local_val_acc, _ = evaluate_model(self.model, self.val_loader)
             self.model.cpu()
             torch.cuda.empty_cache()
         print(f"[client {self.cid}] round {config.get('server_round', '?')} fit: "
-              f"loss={loss:.4f} acc={acc:.4f} ({time.time() - t0:.0f}s)", flush=True)
-        return get_parameters(self.model), len(self.train_loader.dataset), \
-            {"train_loss": loss, "train_acc": acc}
+              f"loss={loss:.4f} acc={acc:.4f} local_val_acc={local_val_acc:.4f} "
+              f"({fit_time:.0f}s)", flush=True)
+        return get_parameters(self.model), len(self.train_loader.dataset), {
+            "train_loss": loss, "train_acc": acc,
+            "local_val_acc": local_val_acc, "local_val_loss": local_val_loss,
+            "fit_time": fit_time, "client_id": self.cid,
+        }
 
     def evaluate(self, parameters, config):
         set_parameters(self.model, parameters)
@@ -56,7 +62,6 @@ class FlowerClient(fl.client.NumPyClient):
             torch.cuda.empty_cache()
         print(f"[client {self.cid}] eval (global model): val_acc={val_acc:.4f} "
               f"test_acc={test_acc:.4f} test_ece={test_ece:.4f}", flush=True)
-        # loss/num_examples val-er upor; test-er number metrics-e jaay
         return val_loss, len(self.val_loader.dataset), {
             "val_acc": val_acc, "test_loss": test_loss,
             "test_acc": test_acc, "test_ece": test_ece,
