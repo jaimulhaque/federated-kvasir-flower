@@ -5,8 +5,8 @@ from pathlib import Path
 import numpy as np
 
 # ====== CONFIG ======
-RAW_DIR = Path("/mnt/g/TEST FL PAC/MERGED DATASET")
-OUT_DIR = Path("/mnt/g/TEST FL PAC/clients_merged_10")
+RAW_DIR = Path("/mnt/c/RESEARCH PAPER/FL_DATA/MERGED DATASET")
+OUT_DIR = Path("/mnt/c/RESEARCH PAPER/FL_DATA/clients_merged_10")
 NUM_CLIENTS = 10
 DIRICHLET_ALPHA = 0.5        # choto = beshi non-IID, None = IID (soman bhag)
 MIN_PER_CLIENT_CLASS = 20    # prottek client prottek class-e komporkhe eto ta chobi

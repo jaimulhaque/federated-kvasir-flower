@@ -4,7 +4,7 @@ import random
 from collections import defaultdict, Counter
 from PIL import Image
 
-ROOT = sys.argv[1] if len(sys.argv) > 1 else "/mnt/g/TEST FL PAC/RAW DATASET"
+ROOT = sys.argv[1] if len(sys.argv) > 1 else "/mnt/c/RESEARCH PAPER/FL_DATA/RAW DATASET"
 IMG_EXT = {".jpg", ".jpeg", ".png", ".bmp", ".tif", ".tiff", ".webp"}
 SAMPLE_PER_CLASS = 30  #  class     mode/size 
 

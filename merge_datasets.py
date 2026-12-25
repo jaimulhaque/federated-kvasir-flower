@@ -3,8 +3,8 @@ import shutil
 import hashlib
 from collections import defaultdict, Counter
 
-RAW = "/mnt/g/TEST FL PAC/RAW DATASET"
-OUT = "/mnt/g/TEST FL PAC/MERGED DATASET"
+RAW = "/mnt/c/RESEARCH PAPER/FL_DATA/RAW DATASET"
+OUT = "/mnt/c/RESEARCH PAPER/FL_DATA/MERGED DATASET"
 IMG_EXT = {".jpg", ".jpeg", ".png", ".bmp"}
 
 # merged class -> { dataset folder : [source class folders] }

@@ -9,7 +9,7 @@ from torchvision import datasets, transforms
 from torchvision.models import efficientnet_b0, EfficientNet_B0_Weights
 
 # ====== CONFIG ======
-DATA_ROOT = os.environ.get("FL_DATA_ROOT", "/mnt/g/TEST FL PAC/clients")
+DATA_ROOT = os.environ.get("FL_DATA_ROOT", "/mnt/c/RESEARCH PAPER/FL_DATA/clients")
 NUM_CLASSES = 8
 IMG_SIZE = 224
 BATCH_SIZE = 16
